@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
+  Linkedin,
   Mail,
   MapPin,
   Menu,
@@ -13,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/lib/site-config";
 
 const PRODUCT_DROPDOWN = [
   { label: "All Frozen Seafood", href: "/products" },
@@ -49,21 +51,33 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-4 sm:gap-5">
             <a
-              href="mailto:exports@zainabseafoods.com"
+              href={SITE_CONTACT.emailHref}
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Mail className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>exports@zainabseafoods.com</span>
+              <span>{SITE_CONTACT.email}</span>
             </a>
             <a
-              href="tel:+912876245890"
+              href={SITE_CONTACT.phoneHref}
               className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-[#38BDF8]" />
-              <span>+91 2876 245 890</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
             <a
-              href="https://wa.me/919825045890?text=Hello%20Zainab%20Seafoods%2C%20I%20would%20like%20to%20inquire%20about%20frozen%20seafood%20exports."
+              href={SITE_CONTACT.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`LinkedIn profile of ${SITE_CONTACT.linkedinName}`}
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Linkedin className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                "Hello Zainab Seafoods, I would like to inquire about frozen seafood exports."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded bg-emerald-600/90 px-2.5 py-0.5 font-medium text-white hover:bg-emerald-500 transition-colors"

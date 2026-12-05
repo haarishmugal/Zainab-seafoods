@@ -1,7 +1,8 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone, Ship } from "lucide-react";
+import { Linkedin, Mail, MapPin, MessageCircle, Phone, Ship } from "lucide-react";
 import { ContactFormClient } from "@/components/ContactFormClient";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact & Request Export Quote",
@@ -57,10 +58,10 @@ export default function ContactPage() {
                   <div>
                     <div className="font-bold text-[#0A2540]">Export Inquiry Email</div>
                     <a
-                      href="mailto:exports@zainabseafoods.com"
+                      href={SITE_CONTACT.emailHref}
                       className="mt-0.5 inline-block text-[#0077B6] hover:underline font-medium"
                     >
-                      exports@zainabseafoods.com
+                      {SITE_CONTACT.email}
                     </a>
                   </div>
                 </div>
@@ -68,8 +69,28 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-[#0077B6] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-[#0A2540]">Direct Telephone</div>
-                    <p className="mt-0.5">+91 2876 245 890 / +91 98250 45890</p>
+                    <div className="font-bold text-[#0A2540]">Direct Telephone / WhatsApp</div>
+                    <a
+                      href={SITE_CONTACT.phoneHref}
+                      className="mt-0.5 inline-block text-[#0077B6] hover:underline font-medium"
+                    >
+                      {SITE_CONTACT.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Linkedin className="h-5 w-5 text-[#0077B6] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold text-[#0A2540]">LinkedIn Profile</div>
+                    <a
+                      href={SITE_CONTACT.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-block text-[#0077B6] hover:underline font-medium"
+                    >
+                      {SITE_CONTACT.linkedinName}
+                    </a>
                   </div>
                 </div>
 
@@ -84,15 +105,26 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <a
-                  href="https://wa.me/919825045890?text=Hello%20Zainab%20Seafoods%2C%20I%20would%20like%20an%20export%20quotation."
+                  href={buildWhatsAppUrl(
+                    "Hello Zainab Seafoods, I would like an export quotation."
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-500 transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Chat on WhatsApp Export Desk</span>
+                </a>
+                <a
+                  href={SITE_CONTACT.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#0A66C2] bg-white px-4 py-3 text-sm font-bold text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  <span>Connect with {SITE_CONTACT.linkedinName} on LinkedIn</span>
                 </a>
               </div>
             </div>

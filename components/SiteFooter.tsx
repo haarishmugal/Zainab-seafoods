@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldCheck, Globe2 } from "lucide-react";
+import { Globe2, Linkedin, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { SITE_CONTACT } from "@/lib/site-config";
 
 const CERT_BADGES = ["HACCP", "EU APPROVED", "BRC FOOD", "ISO 22000", "MPEDA", "FSSAI"];
 
@@ -130,16 +131,27 @@ export function SiteFooter() {
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#38BDF8]" />
                 <a
-                  href="mailto:exports@zainabseafoods.com"
+                  href={SITE_CONTACT.emailHref}
                   className="hover:text-white transition-colors"
                 >
-                  exports@zainabseafoods.com
+                  {SITE_CONTACT.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#38BDF8]" />
-                <a href="tel:+912876245890" className="hover:text-white transition-colors">
-                  +91 2876 245 890 / +91 98250 45890
+                <a href={SITE_CONTACT.phoneHref} className="hover:text-white transition-colors">
+                  {SITE_CONTACT.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Linkedin className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <a
+                  href={SITE_CONTACT.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  LinkedIn — {SITE_CONTACT.linkedinName}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
